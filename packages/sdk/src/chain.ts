@@ -1,4 +1,4 @@
-import { defineChain } from "viem";
+import { defineChain, type Chain } from "viem";
 
 /**
  * Robinhood Chain, where the collateral lives.
@@ -6,7 +6,7 @@ import { defineChain } from "viem";
  * An Arbitrum Orbit rollup that settles in ETH, with 254 tokenized equities behind one shared
  * `Stock` implementation. Verified against the live chain rather than copied from a directory.
  */
-export const robinhoodChain = defineChain({
+export const robinhoodChain: Chain = defineChain({
   id: 4663,
   name: "Robinhood Chain",
   nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
@@ -19,7 +19,7 @@ export const robinhoodChain = defineChain({
   },
 });
 
-export const robinhoodChainTestnet = defineChain({
+export const robinhoodChainTestnet: Chain = defineChain({
   id: 46630,
   name: "Robinhood Chain Testnet",
   testnet: true,
