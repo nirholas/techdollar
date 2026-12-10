@@ -14,5 +14,24 @@
   },
   "devDependencies": {
     "typescript": "^5.6.0"
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/nirholas/techdollar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/techdollar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/techdollar/issues"
+  },
+  "keywords": [
+    "robinhood-chain",
+    "stablecoin",
+    "cdp",
+    "tokenized-assets",
+    "solidity",
+    "foundry",
+    "viem",
+    "liquidation"
+  ]
 }

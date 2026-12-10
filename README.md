@@ -2,6 +2,8 @@
 
 **Lock NVDA. Mint TECHDOLLAR. Keep the NVDA.**
 
+TECHDOLLAR is a collateralized debt position (CDP) protocol on Robinhood Chain: Solidity contracts, a TypeScript SDK and a keeper that let you lock a tokenized equity such as NVDA, mint a dollar against it, and unlock the shares when you repay. It is unaudited and not deployed (see [Status](#status)).
+
 MakerDAO proved you can build a dollar onchain: lock ETH, mint DAI, repay, unlock. TECHDOLLAR
 applies the same machine to Robinhood's tokenized real-world assets. Dollar liquidity against your
 equities, without selling them, without a broker, and without giving up the upside.
@@ -95,7 +97,39 @@ Related work on the same chain: [Sherwood](https://github.com/nirholas/sherwood)
 and halt-aware lending this depends on), [Quiver](https://github.com/nirholas/quiver) (intent-based
 swaps), [Loxley](https://github.com/nirholas/loxley) (x402 payments).
 
-MIT.
+## FAQ
+
+### What is TECHDOLLAR?
+
+A dollar-denominated ERC-20 (`TechDollar.sol`, with permit) that only the protocol's contracts can mint and burn. You mint it by locking a tokenized equity in `VaultEngine.sol`, inside a collateral ratio and a per-collateral debt ceiling, and you burn it to repay and unlock the shares. A fully reserved USDG peg module and a savings token (sTECHD, ERC-4626) sit alongside.
+
+### Is it live? Can I use it on mainnet?
+
+No. It is unaudited and deployed nowhere; `deployments/` is empty and every app reads addresses from a file the deploy script writes. The fork tests do run against the live Robinhood Chain (chain id 4663) to check the real NVDA token's behaviour.
+
+### What happens if the issuer halts the collateral token?
+
+While a Robinhood equity token is paused every transfer reverts, so liquidation cannot happen. The protocol charges a halt buffer on top of the liquidation ratio, pays keepers to flag positions before a halt, and sizes debt ceilings to measured on-chain liquidity. Repayment always works during a halt, and the keeper only watches until it lifts. Every row of the behaviour table in [docs/halts.md](docs/halts.md) is a test.
+
+### How does liquidation work?
+
+A position that falls below its ratio is seized by `VaultEngine` and sold in `LiquidationAuction`, a falling-price Dutch auction that burns the TECHDOLLAR it raises and returns leftover collateral to the borrower. The engine refuses to liquidate any position it cannot price and reports which of the ten `PriceStatus` values stopped it.
+
+### Where does the price come from?
+
+`SherwoodPriceSource.sol` adapts the Sherwood oracle on Robinhood Chain to a two-function `IPriceSource` interface. Any feed that answers those two questions can replace it.
+
+### How do I run the tests?
+
+`pnpm install`, then `cd contracts && forge test` for the 47 local tests. Setting `RHC_RPC_URL=https://rpc.mainnet.chain.robinhood.com` adds the 4 fork tests. `pnpm abis && pnpm -r build && pnpm -r test` builds and tests the SDK and keeper. You need [Foundry](https://getfoundry.sh) installed.
+
+### How do I read a position from code?
+
+`new TechDollarClient(deployment).position(collateralAddress, borrower)` from `@techdollar/sdk` returns debt, health factor, liquidation price, halt state and price status. See [packages/sdk/README.md](packages/sdk/README.md).
+
+### What license is it under?
+
+MIT is declared in the SDK and keeper manifests and in every contract's SPDX header. The repository has no root `LICENSE` file, and `plugins/techdollar/` ships its own Apache-2.0 `LICENSE`.
 
 ## Star History
 
