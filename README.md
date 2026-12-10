@@ -57,7 +57,7 @@ docs/               architecture, halts, risk parameters, operating
 
 ```bash
 pnpm install
-cd contracts && forge test                                  # 47 local tests
+cd contracts && forge test                                  # 47 local tests plus a stateful invariant suite
 RHC_RPC_URL=https://rpc.mainnet.chain.robinhood.com forge test   # plus 4 against the live chain
 cd .. && pnpm abis && pnpm -r build && pnpm -r test
 ```
@@ -121,7 +121,7 @@ A position that falls below its ratio is seized by `VaultEngine` and sold in `Li
 
 ### How do I run the tests?
 
-`pnpm install`, then `cd contracts && forge test` for the 47 local tests. Setting `RHC_RPC_URL=https://rpc.mainnet.chain.robinhood.com` adds the 4 fork tests. `pnpm abis && pnpm -r build && pnpm -r test` builds and tests the SDK and keeper. You need [Foundry](https://getfoundry.sh) installed.
+`pnpm install`, then `cd contracts && forge test` for the 47 local tests and the stateful invariant suite in `contracts/test/invariant/` (seven protocol-wide invariants over 256 random runs of 500 calls each: every dollar backed by debt or recognised bad debt, collateral conserved, the peg module fully reserved, flags and dust consistent). Setting `RHC_RPC_URL=https://rpc.mainnet.chain.robinhood.com` adds the 4 fork tests. `pnpm abis && pnpm -r build && pnpm -r test` builds and tests the SDK and keeper. You need [Foundry](https://getfoundry.sh) installed.
 
 ### How do I read a position from code?
 

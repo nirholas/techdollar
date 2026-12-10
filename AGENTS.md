@@ -28,7 +28,7 @@ pnpm install
 
 | Task | Command |
 |---|---|
-| contract tests (47 local) | `cd contracts && forge test` |
+| contract tests (47 local plus the invariant suite in `contracts/test/invariant/`) | `cd contracts && forge test` |
 | plus 4 fork tests on Robinhood Chain | `RHC_RPC_URL=https://rpc.mainnet.chain.robinhood.com forge test` (in `contracts/`) |
 | regenerate ABIs after a contract change | `forge build --root contracts && pnpm abis` |
 | build and test SDK and keeper | `pnpm -r build && pnpm -r test` |
