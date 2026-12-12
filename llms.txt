@@ -1,0 +1,42 @@
+# TECHDOLLAR
+
+> TECHDOLLAR is a collateralized debt position (CDP) protocol on Robinhood Chain: lock a tokenized equity such as NVDA, mint a dollar against it, and unlock the shares when you repay. Solidity contracts, a TypeScript SDK and a keeper. Unaudited and not deployed.
+
+TECHDOLLAR applies the MakerDAO model to tokenized equities. Because an issuer can halt a Robinhood equity token, and a halted token cannot be seized, each collateral carries a halt buffer on top of its liquidation ratio, keepers are paid to flag positions before a halt, and debt ceilings are sized to measured on-chain pool liquidity. Liquidation is a falling-price Dutch auction; repayment always works. A USDG peg stability module and a savings token (sTECHD, ERC-4626) sit alongside. Prices come from the Sherwood oracle through `SherwoodPriceSource.sol`. Nothing is published to npm, and `deployments/` is empty. MIT is declared in the SDK and keeper manifests and contract SPDX headers, but there is no root LICENSE file.
+
+## Run it
+
+Requires pnpm and Foundry.
+
+- `pnpm install`
+- `cd contracts && forge test`: 47 local tests plus the stateful invariant suite
+- `RHC_RPC_URL=https://rpc.mainnet.chain.robinhood.com forge test` (in `contracts/`): adds 4 fork tests against the live chain
+- `pnpm abis && pnpm -r build && pnpm -r test`: regenerate SDK ABIs, then build and test the SDK and keeper
+
+## Docs
+
+- [README](https://github.com/nirholas/techdollar/blob/HEAD/README.md): overview, design and FAQ
+- [The part that is not MakerDAO](https://github.com/nirholas/techdollar/blob/HEAD/README.md#the-part-that-is-not-makerdao): pricing issuer halts
+- [What is in here](https://github.com/nirholas/techdollar/blob/HEAD/README.md#what-is-in-here)
+- [Run it](https://github.com/nirholas/techdollar/blob/HEAD/README.md#run-it)
+- [Design decisions worth arguing with](https://github.com/nirholas/techdollar/blob/HEAD/README.md#design-decisions-worth-arguing-with)
+- [Status](https://github.com/nirholas/techdollar/blob/HEAD/README.md#status)
+- [FAQ](https://github.com/nirholas/techdollar/blob/HEAD/README.md#faq)
+- [Architecture](https://github.com/nirholas/techdollar/blob/HEAD/docs/architecture.md)
+- [Halts](https://github.com/nirholas/techdollar/blob/HEAD/docs/halts.md): what works and what does not during a halt, one test per row
+- [Risk parameters](https://github.com/nirholas/techdollar/blob/HEAD/docs/risk-parameters.md)
+- [Operating](https://github.com/nirholas/techdollar/blob/HEAD/docs/operating.md)
+- [Contracts](https://github.com/nirholas/techdollar/blob/HEAD/contracts/README.md)
+- [@techdollar/sdk](https://github.com/nirholas/techdollar/blob/HEAD/packages/sdk/README.md): positions, health, liquidation prices, auctions, halt state
+- [@techdollar/keeper](https://github.com/nirholas/techdollar/blob/HEAD/apps/keeper/README.md): flags, liquidates and bids; report-only by default
+- [Skill: read TECHDOLLAR positions](https://github.com/nirholas/techdollar/blob/HEAD/plugins/techdollar/skills/read-techdollar-positions/SKILL.md): Claude Code plugin skill
+- [AGENTS.md](https://github.com/nirholas/techdollar/blob/HEAD/AGENTS.md): guidance for coding agents
+
+## Project
+
+- [Source](https://github.com/nirholas/techdollar)
+- [Issues](https://github.com/nirholas/techdollar/issues)
+- [Discussions](https://github.com/nirholas/techdollar/discussions)
+- [Sherwood](https://github.com/nirholas/sherwood): the equity oracle and halt-aware lending this depends on
+- [Loxley](https://github.com/nirholas/loxley): x402 payments on the same chain
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
