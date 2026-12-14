@@ -22,7 +22,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "viem": "^2.21.0"
+    "viem": "^2.58.11"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
